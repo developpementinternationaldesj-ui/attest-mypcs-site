@@ -33,7 +33,7 @@ export default function HomePage() {
                 alt="image PCS card"
               />
               <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", alignItems: "flex-start" }}>
-                <a className="btn-primary" href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">
+                <a className="btn-primary btn-lg section-action btn-full-mobile" href="https://www.recharge.fr/carte-pcs" target="_self">
                   Acheter un coupon !
                 </a>
                 <a href="#" target="_blank" rel="noopener noreferrer" className="trustpilot-link">
@@ -70,7 +70,7 @@ export default function HomePage() {
                   Je gère mon compte en totale autonomie
                 </li>
               </ul>
-              <a className="btn-outline" href="#faq">En savoir plus</a>
+              <a className="btn-outline section-action btn-full-mobile" href="#faq">En savoir plus</a>
             </div>
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function HomePage() {
             </div>
 
             <div style={{ textAlign: "center" }}>
-              <a className="btn-outline" href="#attester">Plus sur les avantages</a>
+              <a className="btn-outline section-action btn-full-mobile" href="#attester">Plus sur les avantages</a>
             </div>
           </div>
         </section>
@@ -112,7 +112,7 @@ export default function HomePage() {
             <StepsTimeline />
 
             <div style={{ textAlign: "center" }}>
-              <a className="btn-outline" href="#attester">Mes premiers pas</a>
+              <a className="btn-outline section-action btn-full-mobile" href="#attester">Mes premiers pas</a>
             </div>
           </div>
         </section>

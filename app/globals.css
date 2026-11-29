@@ -197,6 +197,22 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff !important;
 }
 
+/* source: .btn-lg{font-size:2.2rem;font-weight:700;padding:20px 36px} — hero CTA is larger */
+.btn-lg {
+  font-size: 22px;
+  padding: 20px 36px;
+}
+
+/* source: .section-action{margin-top:0/40px/50px} */
+.section-action { margin-top: 0; }
+@media (min-width: 768px) { .section-action { margin-top: 40px; } }
+@media (min-width: 1200px) { .section-action { margin-top: 50px; } }
+
+/* source: .btn-full-mobile{width:100%} — section buttons go full width on mobile */
+@media (max-width: 767.98px) {
+  .btn-full-mobile { width: 100%; text-align: center; }
+}
+
 /* ========== HERO + "TOUT SIMPLEMENT" MERGED SECTION ========== */
 /* Source structure: .section-wave > #parent_anim_home (flex-wrap)
    containing .rowOne (hero), #anim_el_home (pinned illustration)
