@@ -816,6 +816,69 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: underline;
 }
 
+/* ===== recharge codes (source: #hidemycode show/hide toggle) ===== */
+.btn-codes-toggle {
+  display: block;
+  margin: 0.5rem auto 1.75rem;
+  background: var(--color-red);
+  color: #fff;
+  border: 3px solid var(--color-red);
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: 'Montserrat Alternates', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-codes-toggle:hover {
+  background: transparent;
+  color: var(--color-red);
+}
+
+.recharge-row {
+  display: grid;
+  grid-template-columns: 1fr 170px auto;
+  gap: 1.25rem;
+  align-items: end;
+  position: relative;
+}
+.recharge-remove {
+  background: none;
+  border: none;
+  color: #cfcfd8;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.85rem 0.25rem;
+  transition: color 0.2s;
+}
+.recharge-remove:hover { color: var(--color-red); }
+
+.recharge-add {
+  display: block;
+  margin: 0 auto 1.75rem;
+  background: transparent;
+  color: var(--color-red);
+  border: 3px solid var(--color-red);
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: 'Montserrat Alternates', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.recharge-add:hover {
+  background: var(--color-red);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .recharge-row { grid-template-columns: 1fr auto; }
+  .recharge-row .form-group:first-child { grid-column: 1 / -1; }
+}
+
 .form-group {
   margin-bottom: 1.25rem;
   text-align: left;

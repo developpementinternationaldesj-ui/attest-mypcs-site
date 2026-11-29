@@ -2,14 +2,24 @@
 import { useState } from "react";
 
 type CardType = "pcs" | "transcash" | null;
+type Recharge = { code: string; montant: string };
+
+const MONTANTS = ["10", "20", "30", "50", "100", "150", "200"];
 
 export default function CarteForm() {
   const [cardType, setCardType] = useState<CardType>(null);
-  const [form, setForm] = useState({ nom: "", email: "", telephone: "", montant: "", code: "", message: "" });
+  const [form, setForm] = useState({ nom: "", email: "", telephone: "", message: "" });
+  const [recharges, setRecharges] = useState<Recharge[]>([{ code: "", montant: "" }]);
+  // Source: #hidemycode toggles inputs between type=password and type=text
+  const [showCodes, setShowCodes] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const setRecharge = (i: number, key: keyof Recharge, value: string) => {
+    setRecharges(recharges.map((r, idx) => (idx === i ? { ...r, [key]: value } : r)));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -19,7 +29,11 @@ export default function CarteForm() {
       const res = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, carte: cardType === "pcs" ? "PCS" : "Transcash" }),
+        body: JSON.stringify({
+          ...form,
+          carte: cardType === "pcs" ? "PCS" : "Transcash",
+          recharges,
+        }),
       });
       if (res.ok) setStatus("success");
       else setStatus("error");
@@ -78,29 +92,73 @@ export default function CarteForm() {
                     <input id="email" name="email" type="email" placeholder="jean@exemple.fr" required value={form.email} onChange={handleChange} />
                   </div>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }}>
-                  <div className="form-group">
-                    <label htmlFor="telephone">Téléphone</label>
-                    <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" value={form.telephone} onChange={handleChange} />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="montant">Montant du coupon *</label>
-                    <select id="montant" name="montant" required value={form.montant} onChange={handleChange}>
-                      <option value="">Choisissez un montant</option>
-                      <option value="10">10 €</option>
-                      <option value="20">20 €</option>
-                      <option value="30">30 €</option>
-                      <option value="50">50 €</option>
-                      <option value="100">100 €</option>
-                      <option value="150">150 €</option>
-                      <option value="200">200 €</option>
-                    </select>
-                  </div>
-                </div>
                 <div className="form-group">
-                  <label htmlFor="code">Code du coupon *</label>
-                  <input id="code" name="code" type="text" placeholder="Entrez le code de votre coupon" required value={form.code} onChange={handleChange} />
+                  <label htmlFor="telephone">Téléphone</label>
+                  <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" value={form.telephone} onChange={handleChange} />
                 </div>
+
+                {/* ===== Recharge codes (original: #hidemycode toggles code1/2/3) ===== */}
+                <button
+                  type="button"
+                  id="hidemycode"
+                  className={`btn-codes-toggle${showCodes ? " show" : ""}`}
+                  onClick={() => setShowCodes((v) => !v)}
+                >
+                  {showCodes ? "Cacher les informations" : "Afficher les informations"}
+                </button>
+
+                {recharges.map((r, i) => (
+                  <div className="recharge-row" key={i}>
+                    <div className="form-group">
+                      <label htmlFor={`code${i + 1}`}>Code de la recharge {i + 1} *</label>
+                      <input
+                        id={`code${i + 1}`}
+                        name={`code${i + 1}`}
+                        type={showCodes ? "text" : "password"}
+                        placeholder="Entrez le code de votre recharge"
+                        required
+                        value={r.code}
+                        onChange={(e) => setRecharge(i, "code", e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor={`montant${i + 1}`}>Montant(l) *</label>
+                      <select
+                        id={`montant${i + 1}`}
+                        name={`montant${i + 1}`}
+                        required
+                        value={r.montant}
+                        onChange={(e) => setRecharge(i, "montant", e.target.value)}
+                      >
+                        <option value="">Montant</option>
+                        {MONTANTS.map((m) => (
+                          <option key={m} value={m}>{m} €</option>
+                        ))}
+                      </select>
+                    </div>
+                    {recharges.length > 1 && (
+                      <button
+                        type="button"
+                        className="recharge-remove"
+                        aria-label={`Supprimer la recharge ${i + 1}`}
+                        onClick={() => setRecharges(recharges.filter((_, idx) => idx !== i))}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                ))}
+
+                {recharges.length < 3 && (
+                  <button
+                    type="button"
+                    className="recharge-add"
+                    onClick={() => setRecharges([...recharges, { code: "", montant: "" }])}
+                  >
+                    + Ajouter une recharge
+                  </button>
+                )}
+
                 <div className="form-group">
                   <label htmlFor="message">Message / Informations complémentaires</label>
                   <textarea id="message" name="message" placeholder="Décrivez votre demande..." value={form.message} onChange={handleChange} />
