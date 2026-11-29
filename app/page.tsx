@@ -1,64 +1,41 @@
 import CarteForm from "./components/CarteForm";
+import Header from "./components/Header";
 
 export default function HomePage() {
   return (
     <>
       {/* ===== HEADER / NAVBAR ===== */}
-      <header className="main-header">
-        <nav className="navbar">
-          <div className="nav-item">
-            <a href="#attester" className="btn-primary">Attester ma recharge</a>
-          </div>
-          {/* Logo PCS SVG */}
-          <a className="navbar-brand" href="/">
-            <svg xmlns="http://www.w3.org/2000/svg" width="98.08" height="21.29" viewBox="0 0 98.08 21.29">
-              <g transform="translate(0 0)">
-                <g>
-                  <path d="M48.719,229.031a3.105,3.105,0,0,1-3.1-3.1V210.845a3.1,3.1,0,0,1,3.1-3.1H73.853a3.107,3.107,0,0,1,3.1,3.1v5.85a3.106,3.106,0,0,1-3.1,3.1H50.858a1.427,1.427,0,1,1,0-2.854H73.853a.252.252,0,0,0,.251-.25v-5.85a.251.251,0,0,0-.251-.248H48.719a.252.252,0,0,0-.252.248v15.083a.252.252,0,0,0,.252.25,1.426,1.426,0,0,1,0,2.853Z" transform="translate(-45.616 -207.741)" fill="#de2314"/>
-                  <path d="M328.786,229.031H303.648a3.107,3.107,0,0,1-3.1-3.1V210.845a3.106,3.106,0,0,1,3.1-3.1h25.138a3.1,3.1,0,0,1,3.1,3.1,1.426,1.426,0,1,1-2.853,0,.25.25,0,0,0-.25-.248H303.648a.251.251,0,0,0-.248.248v15.083a.252.252,0,0,0,.248.25h25.138a.251.251,0,0,0,.25-.25,1.426,1.426,0,1,1,2.853,0,3.105,3.105,0,0,1-3.1,3.1Z" transform="translate(-267.179 -207.741)" fill="#de2314"/>
-                </g>
-                <g transform="translate(66.739)">
-                  <path d="M583.7,216.945H558.567a.25.25,0,0,1-.251-.25v-5.85a.249.249,0,0,1,.251-.248H583.7a.25.25,0,0,1,.25.248,1.427,1.427,0,1,0,2.854,0,3.109,3.109,0,0,0-3.1-3.1H558.567a3.107,3.107,0,0,0-3.1,3.1v5.85a3.106,3.106,0,0,0,3.1,3.1H583.7a.249.249,0,0,1,.25.247v5.882a.251.251,0,0,1-.25.25H558.567a.25.25,0,0,1-.251-.25,1.427,1.427,0,0,0-2.854,0,3.108,3.108,0,0,0,3.1,3.1H583.7a3.11,3.11,0,0,0,3.1-3.1v-5.882A3.109,3.109,0,0,0,583.7,216.945Z" transform="translate(-555.463 -207.741)" fill="#de2314"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div className="mainnav-collapse">
-            <ul className="navbar-nav">
-              <li><a href="/" className="nav-link">Accueil</a></li>
-              <li><a href="#faq" className="nav-link">Aide</a></li>
-              <li><a href="https://www.recharge.fr/carte-pcs" className="nav-link" target="_blank" rel="noopener noreferrer">Acheter</a></li>
-              <li><a href="#attester" className="nav-link">Attester ma recharge</a></li>
-              <li><a href="#contact" className="nav-link">Contact</a></li>
-            </ul>
-          </div>
-        </nav>
-      </header>
+      <Header />
 
       <main>
         {/* ===== HERO SECTION ===== */}
         <div className="section-wave">
+          <div className="hero-blob" aria-hidden="true" />
           <div className="hero-container">
             <div>
               <h1 className="hero-title">
-                Attester votre coupon PCS<br />
-                <span style={{ color: "#de2314" }}>#LaVieAvec</span> PCS
+                <span className="hero-title-intro">Attester votre coupon PCS</span>
+                <span className="hero-title-main">#LaVieAvec PCS</span>
               </h1>
               <p className="hero-subtitle">Sécurisé, rapide &amp; fiable</p>
-              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", alignItems: "flex-start" }}>
                 <a className="btn-primary" href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">
                   Acheter un coupon !
                 </a>
-                <a className="btn-outline" href="#attester">
-                  Attester ma recharge
+                <a href="#" target="_blank" rel="noopener noreferrer" className="trustpilot-link">
+                  <img
+                    src="https://attest-mypcs.com/wp-content/themes/pcs/dist/images/trustpilot_clear.4fdda769.svg"
+                    alt="Avis TrustPilot"
+                    className="trustpilot-img"
+                  />
                 </a>
               </div>
             </div>
-            <div style={{ display: "flex", justifyContent: "center" }}>
+            <div className="hero-illustration-wrap">
               <img
                 className="hero-image"
-                src="https://attest-mypcs.com/wp-content/themes/pcs/dist/images/HomeCartes.df57afad.png"
-                alt="Carte PCS MasterCard"
+                src="/hero-illustration.svg"
+                alt="Illustration carte PCS, fusée et personnage"
               />
             </div>
           </div>
@@ -164,23 +141,23 @@ export default function HomePage() {
             {[
               {
                 q: "Comment Attester mon coupon PCS ?",
-                a: "Attestation de vos recharges/coupons PCS : Le Pack est prêt à l'emploi. Activez votre carte prépayée PCS par téléphone ou internet en quelques minutes seulement. Utilisez-la tout de suite après pour régler vos achats en magasin ou en ligne comme avec une carte bleue classique."
+                a: "Attestation de vos recharges/coupons PCS : Le Pack est prêt à l'emploi. Activez votre carte prépayée PCS par téléphone ou internet en quelques minutes seulement. Utilisez-la tout de suite après pour régler vos achats en magasin ou en ligne comme avec une carte bleue classique. Attestation de vos recharges/coupons en toute sécurité sur ce site officiel."
               },
               {
-                q: "Attestez vos Coupons En 1 Min – recevez un SMS et un mail de confirmation",
-                a: "Attester votre coupon vous permet d'être sûr que votre recharge est valide et n'a pas été utilisé au préalable. Elle vous garantit une bonne utilisation pour vos rechargements, vos achats, vos paiements de factures ainsi que pour beaucoup d'autres services."
+                q: "Attestez vos Coupons En 1 Min recevez un sms et un mail de confirmation",
+                a: "Attester votre coupon vous permet d'être sûr que votre recharge est valide et n'a pas été utilisé au préalable. Elle vous garantie une bonne utilisation pour vos rechargements, vos achats, vos paiements de factures ainsi que pour beaucoup d'autres services."
               },
               {
                 q: "Avant de procéder à l'attestation",
-                a: "Avant de procéder à l'attestation de vos tickets, il vous faut d'abord les acheter dans un bureau tabac. Le serveur central communique en temps réel le statut des coupons vérifiés à savoir s'ils sont bloqués, s'ils sont utilisés ou pas et enfin s'ils disposent d'un solde positif."
+                a: "Avant de procéder à l'attestation de vos tickets, il vous faut d'abord les acheter dans un bureau tabac. Le serveur central communique en temps réel le statut des coupons vérifiés à savoir s'ils sont bloqués, s'ils sont utilisés ou pas et enfin s'ils disposent d'un solde positif. Une recharge peut être authentique et ne pas passer l'attestation car le solde serait déjà épuisé. Attester un code est juste de s'assurer de son état fonctionnel."
               },
               {
                 q: "Pourquoi Attester mon coupon ?",
-                a: "Attester votre coupon PCS vous garantit que votre recharge est valide et opérationnelle avant toute utilisation. C'est une sécurité indispensable pour éviter les mauvaises surprises lors de vos transactions."
+                a: "L'attestation votre coupon vous permet d'être sûr que votre recharge est authentique et n'a pas été utilisé au préalable. Elle vous garantie une bonne utilisation pour vos rechargements, vos achats, vos paiements de factures ainsi que pour beaucoup d'autres services."
               },
               {
-                q: "Où acheter un coupon PCS ?",
-                a: "Les coupons PCS sont disponibles dans tous les bureaux de tabac agréés en France, ainsi que sur le site officiel recharge.fr. Choisissez le montant qui vous convient : 10€, 20€, 30€, 50€, 100€, 150€ ou 200€."
+                q: "Qui peut utiliser la carte PCS Mastercard ?",
+                a: "Toute personne âgée de plus de 18 ans. Pour les mineurs âgés de plus de 13 ans qui veulent utiliser la carte, elle doit appartenir à l'un de leurs parents. Son représentant légal sera déclaré responsable de l'utilisation que le mineur fait de sa carte PCS Mastercard. Aucune vérification sur votre situation personnelle ne sera demandée. Les seuls documents à fournir sont un justificatif d'identité et de domicile si vous désirez devenir Premium."
               },
             ].map((item, i) => (
               <details key={i} className="accordion-card">
@@ -196,73 +173,58 @@ export default function HomePage() {
 
         {/* ===== FORMULAIRE CARTE ===== */}
         <CarteForm />
-
-        {/* ===== SECTION CONTACT ===== */}
-        <section id="contact" style={{ background: "#f9f9f9", padding: "4rem 0" }}>
-          <div className="section-container" style={{ textAlign: "center" }}>
-            <h2 className="section-title">Nous contacter</h2>
-            <p className="section-subtitle">Une question ? Notre équipe est là pour vous aider.</p>
-            <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap" }}>
-              <div style={{ textAlign: "center", padding: "1.5rem", background: "#fff", borderRadius: "12px", minWidth: "200px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>📧</div>
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 0.3rem" }}>E-mail</h3>
-                <p style={{ color: "#666", fontSize: "0.9rem", margin: 0 }}>support@attest-mypcs.com</p>
-              </div>
-              <div style={{ textAlign: "center", padding: "1.5rem", background: "#fff", borderRadius: "12px", minWidth: "200px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>⏰</div>
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 0.3rem" }}>Horaires</h3>
-                <p style={{ color: "#666", fontSize: "0.9rem", margin: 0 }}>Lun – Ven : 9h – 18h</p>
-              </div>
-              <div style={{ textAlign: "center", padding: "1.5rem", background: "#fff", borderRadius: "12px", minWidth: "200px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🔒</div>
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, margin: "0 0 0.3rem" }}>Sécurité</h3>
-                <p style={{ color: "#666", fontSize: "0.9rem", margin: 0 }}>Connexion 100% sécurisée SSL</p>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* ===== FOOTER ===== */}
-      <footer>
+      <footer id="contact">
         <div className="footer-container">
-          <div className="footer-col">
-            <h4>attest-mypcs.com</h4>
-            <p style={{ fontSize: "0.9rem", lineHeight: "1.6", maxWidth: "250px" }}>
-              Attestez vos recharges PCS MasterCard en toute sécurité. Service officiel d&apos;attestation de coupons PCS.
-            </p>
-          </div>
           <div className="footer-col">
             <h4>Navigation</h4>
             <ul>
               <li><a href="/">Accueil</a></li>
-              <li><a href="#attester">Attester ma recharge</a></li>
+              <li><a href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">Acheter</a></li>
+              <li><a href="#attester">Recharger</a></li>
               <li><a href="#faq">Aide</a></li>
-              <li><a href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">Acheter un coupon</a></li>
-              <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Informations</h4>
+            <h4>attest-mypcs.com</h4>
             <ul>
-              <li><a href="#">Mentions légales</a></li>
-              <li><a href="#">Politique de confidentialité</a></li>
-              <li><a href="#">Conditions d&apos;utilisation</a></li>
-              <li><a href="#">Politique de cookies</a></li>
+              <li><a href="#attester">Attestez</a></li>
+              <li><a href="#attester">Attester ma recharge</a></li>
             </ul>
           </div>
           <div className="footer-col">
-            <h4>À propos de PCS</h4>
-            <ul>
-              <li><a href="https://www.mypcs.fr" target="_blank" rel="noopener noreferrer">Site officiel PCS</a></li>
-              <li><a href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">Acheter une carte PCS</a></li>
-              <li><a href="#">Carte PCS MasterCard</a></li>
-              <li><a href="#">Avantages PCS</a></li>
-            </ul>
+            <h4>Service Client</h4>
+            <p style={{ fontSize: "0.95rem", lineHeight: "1.6", margin: "0 0 1.5rem" }}>
+              9h à 19h du Lundi au Vendredi<br />
+              et de 10h à 17h le Samedi<br />
+              (hors jours fériés)
+            </p>
+          </div>
+          <div className="footer-col">
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", alignItems: "flex-start" }}>
+              <a href="#attester" className="btn-primary">Attester ma recharge</a>
+              <a href="mailto:support@attest-mypcs.com" className="btn-outline" style={{ borderColor: "#fff", color: "#fff" }}>
+                Nous contacter
+              </a>
+            </div>
           </div>
         </div>
+
+        <div className="footer-legal" style={{ textAlign: "center" }}>
+          <p style={{ margin: 0 }}>
+            La carte de paiement prépayée PCS Mastercard est émise par PFS Card Services (Ireland) Limited en vertu d&apos;une licence de Mastercard.
+            PFS Card Services (Ireland) Limited, qui exerce ses activités sous le nom de PCSIL, est autorisée et réglementée en tant qu&apos;émetteur de
+            monnaie électronique par la Banque centrale d&apos;Irlande sous le numéro d&apos;enregistrement C175999. Siège social : EML Payments, 2nd Floor
+            La Vallee House, Upper Dargle Road, Bray, Co. Wicklow, Ireland. Numéro d&apos;enregistrement des sociétés : 590062. PCS® Prepaid Cash Services
+            est une marque de CreaCard SAS. ©
+          </p>
+        </div>
+
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} attest-mypcs.com – Tous droits réservés. Site non officiel de vérification de coupons PCS.</p>
+          <p>© 2019 - {new Date().getFullYear()} - attest-mypcs.com, Tous droits réservés</p>
+          <p style={{ marginTop: "0.5rem" }}>Site non officiel de vérification de coupons PCS.</p>
         </div>
       </footer>
     </>
