@@ -1,23 +1,37 @@
+import fs from "fs";
+import path from "path";
 import CarteForm from "./components/CarteForm";
 import Header from "./components/Header";
+import HeroIllustration from "./components/HeroIllustration";
+import StepsTimeline from "./components/StepsTimeline";
 
 export default function HomePage() {
+  const heroSvg = fs
+    .readFileSync(path.join(process.cwd(), "public/hero-illustration.svg"), "utf8")
+    .replace(/<\?xml[^?]*\?>/, "");
+
   return (
     <>
       {/* ===== HEADER / NAVBAR ===== */}
       <Header />
 
       <main>
-        {/* ===== HERO SECTION ===== */}
+        {/* ===== HERO + "TOUT SIMPLEMENT" (merged, like #parent_anim_home) ===== */}
         <div className="section-wave">
           <div className="hero-blob" aria-hidden="true" />
-          <div className="hero-container">
-            <div>
+          <div className="hero-wrap">
+            {/* ===== ROW 1 : HERO ===== */}
+            <div className="hero-rowOne">
               <h1 className="hero-title">
                 <span className="hero-title-intro">Attester votre coupon PCS</span>
                 <span className="hero-title-main">#LaVieAvec PCS</span>
               </h1>
               <p className="hero-subtitle">Sécurisé, rapide &amp; fiable</p>
+              <img
+                className="picture-mobile"
+                src="https://attest-mypcs.com/wp-content/themes/pcs/dist/images/HomeCartes.df57afad.png"
+                alt="image PCS card"
+              />
               <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", alignItems: "flex-start" }}>
                 <a className="btn-primary" href="https://www.recharge.fr/carte-pcs" target="_blank" rel="noopener noreferrer">
                   Acheter un coupon !
@@ -31,48 +45,35 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-            <div className="hero-illustration-wrap">
-              <img
-                className="hero-image"
-                src="/hero-illustration.svg"
-                alt="Illustration carte PCS, fusée et personnage"
-              />
+
+            {/* ===== ILLUSTRATION (pinned, scroll-animated) ===== */}
+            <div className="hero-illustration">
+              <div className="hero-illustration-sticky">
+                <HeroIllustration svg={heroSvg} />
+              </div>
+            </div>
+
+            {/* ===== ROW 2 : TOUT SIMPLEMENT ===== */}
+            <div className="hero-rowTwo">
+              <h2 className="section-title" style={{ textAlign: "left" }}>Tout simplement</h2>
+              <ul className="listing" style={{ marginTop: "1.5rem" }}>
+                <li>
+                  <b>Acheter</b>
+                  Dans les bureaux de tabac ou en ligne
+                </li>
+                <li>
+                  <b>Attester</b>
+                  Attestez vos coupons du PCS en toute sécurité sur notre site
+                </li>
+                <li>
+                  <b>Recharger</b>
+                  Je gère mon compte en totale autonomie
+                </li>
+              </ul>
+              <a className="btn-outline" href="#faq">En savoir plus</a>
             </div>
           </div>
         </div>
-
-        {/* ===== TOUT SIMPLEMENT SECTION ===== */}
-        <section>
-          <div className="section-container">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "start" }}>
-              <div>
-                <h2 className="section-title" style={{ textAlign: "left" }}>Tout simplement</h2>
-                <ul className="listing" style={{ marginTop: "1.5rem" }}>
-                  <li>
-                    <b>Acheter</b>
-                    Dans les bureaux de tabac ou en ligne
-                  </li>
-                  <li>
-                    <b>Attester</b>
-                    Attestez vos coupons du PCS en toute sécurité sur notre site
-                  </li>
-                  <li>
-                    <b>Recharger</b>
-                    Je gère mon compte en totale autonomie
-                  </li>
-                </ul>
-                <a className="btn-outline" href="#faq">En savoir plus</a>
-              </div>
-              <div style={{ display: "flex", justifyContent: "center" }}>
-                <img
-                  src="https://attest-mypcs.com/wp-content/themes/pcs/dist/images/HomeCartes.df57afad.png"
-                  alt="PCS Card"
-                  style={{ width: "100%", maxWidth: "400px", objectFit: "contain" }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ===== PLUS QU'UNE SIMPLE CARTE ===== */}
         <section className="bg-green">
@@ -108,23 +109,7 @@ export default function HomePage() {
             <h2 className="section-title">Comment ça marche&nbsp;?</h2>
             <p className="section-subtitle">Si simple d&apos;utiliser une carte de paiement rechargeable</p>
 
-            <ul className="list-step">
-              {[
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/buy.bcd92c53.svg", label: "J'achète ma carte de paiement en bureau de tabac ou sur le site internet" },
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/card.60131d82.svg", label: "J'active ma carte prépayée par SMS" },
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/account.53ce62ce.svg", label: "Avec une pièce d'identité je crée mon compte" },
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/account.53ce62ce.svg", label: "J'achète ma recharge et je la vérifie" },
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/recharge.810c1bdb.svg", label: "Je recharge ma carte par virement, carte bancaire ou en espèces" },
-                { img: "https://attest-mypcs.com/wp-content/themes/pcs/dist/images/account2.9a09ae72.svg", label: "Je gère mon compte en totale autonomie" },
-              ].map((step, i) => (
-                <li key={i}>
-                  <figure className="fig">
-                    <img src={step.img} alt={step.label} />
-                    <figcaption className="cap">{step.label}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <StepsTimeline />
 
             <div style={{ textAlign: "center" }}>
               <a className="btn-outline" href="#attester">Mes premiers pas</a>

@@ -191,19 +191,36 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff !important;
 }
 
-/* ========== HERO SECTION ========== */
+/* ========== HERO + "TOUT SIMPLEMENT" MERGED SECTION ========== */
+/* Source structure: .section-wave > #parent_anim_home (flex-wrap)
+   containing .rowOne (hero), #anim_el_home (pinned illustration)
+   and .rowTwo ("Tout simplement"), each row ~50% wide. */
 .section-wave {
   position: relative;
   background: #fff;
-  padding: 6rem 0 4rem;
+  padding-top: 4rem;
+  padding-bottom: 9vw; /* room for the white wave divider */
   overflow: hidden;
-  display: flex;
-  align-items: center;
 }
 
-@media (min-width: 992px) {
-  /* source: .section.rowOne{min-height:100vh} — the hero fills the viewport on desktop */
-  .section-wave { min-height: 100vh; padding: 8rem 0 4rem; }
+/* Source: .section-wave:after — white wave divider at the bottom,
+   overlapping the next (mint) section which is pulled up by -9vw. */
+.section-wave:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 9vw;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1366.3' height='130.5'%3E%3Cpath d='M1366.3 0H.3v35.5H0v46.4S81.2 54 307.7 54c223 0 400.3 74 672.8 76.3v.2h74.7v-.9c228.7-6.3 308.7-46.6 310.7-47.6V36h.5V0z' fill='%23fff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100%;
+}
+.section-wave + section {
+  margin-top: -9vw;
+  padding-top: calc(100px + 9vw);
 }
 
 /*
@@ -215,10 +232,9 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   z-index: 0;
   top: 0;
-  right: -5%;
-  bottom: 0;
+  right: -27px;
   width: 66vw;
-  height: 87%;
+  height: 87vh; /* 87% of the 100vh hero row in the source */
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 837 665'%3E%3Cdefs%3E%3Cpath id='a' d='M4 0h833.5v665H4V0zm.5.5H837v664H4.5V.5z'/%3E%3C/defs%3E%3CclipPath id='b'%3E%3Cuse xlink:href='%23a' overflow='visible'/%3E%3C/clipPath%3E%3ClinearGradient id='c' gradientUnits='userSpaceOnUse' x1='1203.751' y1='-575.912' x2='1203.751' y2='-576.912' gradientTransform='matrix(1224.5574 0 0 -1108.364 -1473445.625 -638320.313)'%3E%3Cstop offset='0' stop-color='%23f33472'/%3E%3Cstop offset='.744' stop-color='%23fb6334'/%3E%3Cstop offset='.897' stop-color='%23fe771a'/%3E%3Cstop offset='1' stop-color='%23ffa515'/%3E%3C/linearGradient%3E%3Cpath d='M57.7 0s40.4 57.5 24.1 160.8-45.3 155.6-69.4 235.6-.4 247.4 178.4 266.3 634.6-120.1 828.9 73.2 209.3 372.5 209.3 372.5L1183 0H57.7z' clip-path='url(%23b)' fill='url(%23c)'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -229,7 +245,7 @@ h1, h2, h3, h4, h5, h6 {
   .hero-blob { width: 100vw; right: 0; height: 60%; }
 }
 
-.hero-container {
+.hero-wrap {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -238,13 +254,92 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 1.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  align-items: center;
+  grid-template-rows: minmax(85vh, auto) auto;
+  grid-template-areas:
+    "hero illus"
+    "simple illus";
+  column-gap: 2rem;
 }
 
-.hero-illustration-wrap {
+.hero-rowOne {
+  grid-area: hero;
+  align-self: center;
+}
+
+.hero-rowTwo {
+  grid-area: simple;
+  padding: 4rem 0 3rem;
+}
+
+.hero-illustration {
+  grid-area: illus;
+  min-height: 0;
   display: flex;
+}
+
+.hero-illustration-sticky {
+  position: sticky;
+  top: 10vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
   justify-content: center;
+}
+
+.hero-svg { width: 100%; }
+.hero-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 536px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/*
+  Scroll choreography (source: #anim_el_home .stepInit/.stepNext driven by JS):
+  - .stepInit groups (rocket, clouds, bag) are visible in the hero, then slide
+    out to the right once .is-active is set past ~35% of the section.
+  - .stepNext groups (bank, phone) appear only after scrolling into
+    "Tout simplement" — exactly what happens on the real site.
+*/
+.hero-svg .stepInit {
+  transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out;
+}
+.hero-svg.is-active .stepInit {
+  animation: none;
+  opacity: 0;
+  transform: translateX(60%);
+}
+.hero-svg .stepNext {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.45s ease-in-out 0.1s, transform 0.45s ease-in-out 0.1s;
+}
+.hero-svg.is-active .stepNext {
+  animation: none;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile-only flat card image inside the hero (source: img.d-mobile.picture-mobile) */
+.picture-mobile {
+  display: none;
+  max-width: none;
+  width: 118%;
+  transform: translateX(-6%);
+}
+
+@media (max-width: 767.98px) {
+  .hero-wrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "hero"
+      "simple";
+  }
+  /* source: #anim_el_home is hidden on mobile, replaced by img.picture-mobile */
+  .hero-illustration { display: none; }
+  .picture-mobile { display: block; margin: 1.5rem 0; }
 }
 
 .trustpilot-img {
@@ -270,7 +365,7 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   font-size: 40px; /* source: h1 default = 4rem, and html{font-size:62.5%} means 1rem=10px -> 40px */
   font-weight: 700;
-  color: var(--color-red);
+  color: var(--color-dark); /* source: raw text node inside h1 inherits the dark heading color, not red */
 }
 
 .hero-subtitle {
@@ -361,6 +456,9 @@ h1, h2, h3, h4, h5, h6 {
 /* ========== "PLUS QU'UNE SIMPLE CARTE" GREEN SECTION ========== */
 .bg-green {
   background-color: var(--color-bg-green);
+  /* source: .bg-green — repeating green leaf pattern extracted verbatim from pcs.css */
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='109.5' height='73'%3E%3Cstyle%3E.st0{opacity:.35;fill:none;stroke:%2334eaad;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}%3C/style%3E%3Cpath class='st0' d='M52.5 13.2c-.1-.1-.3-.3-.5-.4-3.3-3.2-8.7-3.2-12 0 0 0-.1 0-.1.1s.1 0 0 .1 0 0-.1 0 0 .1-.1.1c-3.3 3.3-3.3 8.6 0 12 .2.2.3.3.4.5l12.4-12.4zM88.1 22.7c.1.1.3.3.5.4 3.3 3.2 8.7 3.2 12 0 0 0 .1 0 .1-.1s.1-.1.1-.1l.1-.1s0-.1.1-.1c3.3-3.3 3.3-8.6 0-12-.2-.2-.3-.3-.4-.5L88.1 22.7zM81.4 58.1c-.1.1-.3.3-.5.4-3.3 3.2-8.7 3.2-12 0 0 0-.1 0-.1-.1s-.1-.1-.1-.1l-.1-.1s0-.1-.1-.1c-3.3-3.3-3.3-8.6 0-12 .2-.2.3-.3.4-.5l12.5 12.5zM7.2 48.6c.1-.1.3-.3.5-.4 3.3-3.2 8.7-3.2 12 0 0 0 .1 0 .1.1s.1.1.1.1l.1.1s0 .1.1.1c3.3 3.3 3.3 8.6 0 12-.2.2-.3.3-.4.5L7.2 48.6z'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   padding: 4rem 0;
 }
 
@@ -392,42 +490,178 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
-/* ========== "COMMENT CA MARCHE" SECTION ========== */
+/* ========== "COMMENT CA MARCHE" ZIGZAG TIMELINE ========== */
+/* Source: .list-step — vertical timeline, left rail on mobile,
+   alternating zigzag on >=768px. .fig:after is a white curtain that
+   retracts when li.in-view is set by the IntersectionObserver. */
 .list-step {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 2.5rem;
-}
-.list-step li {
-  flex: 0 0 calc(33.333% - 1.5rem);
-  text-align: center;
-  min-width: 160px;
-  max-width: 280px;
-}
-.list-step .fig {
-  display: flex;
   flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0 5px 0 68px;
+}
+.list-step li { position: relative; }
+.list-step li:not(:first-child) { padding-top: 6px; }
+.list-step li:not(:last-child) { padding-bottom: 6px; }
+
+/* vertical rail */
+.list-step li:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -45px;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #000;
+}
+.list-step li:first-child:after { top: calc(50% + 5px); }
+.list-step li:last-child:after { bottom: calc(50% + 5px); }
+.list-step li:not(:first-child):after { top: 0; }
+.list-step li:not(:last-child):after { bottom: 0; }
+
+/* person icon sitting on the rail */
+.list-step li:before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: -50px;
+  width: 53px;
+  height: 51px;
+  transform: translate(-23%, -75%);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJDYWxxdWVfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4PSIwIiB5PSIwIiB2aWV3Qm94PSIwIDAgNTUgNTIiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxzdHlsZT4uc3Qye2ZpbGw6I2ZmZn0uc3Qze2ZpbGw6IzJiMTkzYn0uc3Q2e2ZpbGw6bm9uZTtzdHJva2U6IzJiMTkzYjtzdHJva2Utd2lkdGg6MS41O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZH08L3N0eWxlPjxwYXRoIGlkPSJUcmFjw6lfNjEiIGQ9Ik0xNC43IDM2LjljLS41LTEuNy0uMi0zLjUuNy01IC41LS45IDEuMy0xLjUgMi4yLTEuOSAzLjMtMS40IDUuMi42IDUuNCAxLjN2LjFjMS4xLTQuNSA1LTcuNyA5LjctOGgxLjRjNC42LjMgOC41IDMuNSA5LjcgOHYtLjFjLjItLjcgMi4xLTIuNyA1LjQtMS4zLjkuNCAxLjcgMS4xIDIuMiAxLjkuOSAxLjUgMS4yIDMuMy43IDUgMS4xLjQgMS43IDEuNSAxLjMgMi42LS4zLjktMS4xIDEuNC0yIDEuNGgwYy02IC41LTExLjkuNy0xNy45LjctNiAwLTExLjktLjItMTcuOS0uN2gwYy0xLjIgMC0yLjEtLjktMi4xLTIuMS0uMi0uOC40LTEuNiAxLjItMS45eiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiLz48ZyBpZD0iR3JvdXBlXzM2Ij48ZWxsaXBzZSBpZD0iRWxsaXBzZV8xMyIgY3g9IjE3LjciIGN5PSI0OC42IiByeD0iMTUiIHJ5PSIyLjciIG9wYWNpdHk9Ii4xOTQiLz48ZyBpZD0iR3JvdXBlXzM0Ij48ZyBpZD0iVHJhY8OpXzQxIj48cGF0aCBjbGFzcz0ic3QyIiBkPSJNMTMyMC43IDExOS4xYy0xLjcgMC0zLjMtLjgtNC4zLTIuMXYtLjFjLTItMi4xLTQuNi03LjUtNi44LTEyLjMtLjItLjMtLjMtLjYtLjQtMS0xLjYtMy41LTIuOS02LjgtMy42LTkuNFY5NGMtLjUtMS4yLS43LTIuMy0uOS0zLjUtLjItMiAwLTQuMS41LTYuMS42LTIgMS43LTQgMy4xLTUuNSAzLTMuMyA3LjMtNS4xIDEyLjYtNS4xIDIuNyAwIDUuMi41IDcuNCAxLjUgMiAuOSAzLjcgMi4xIDUuMSAzLjcgMi44IDMuMSA0LjIgNy40IDMuNyAxMS41IDAgLjItLjEuNS0uMS45LS40IDMtMS45IDcuMi00LjIgMTIuMi0yIDQuMy0zLjYgNy40LTUuMSA5LjgtMi4yIDMuNy0zLjUgNC43LTQuMSA0LjktMS4xLjYtMiAuOC0yLjkuOHoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMzAyLjM3MyAtNzEuNjc0KSIvPjxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0xMzIwLjcgNzUuNGMtNC44IDAtOC44IDEuNi0xMS41IDQuNi0yLjUgMi44LTMuNyA2LjctMy4zIDEwLjQuMSAxIC40IDIuMS44IDMuMWwuMS4ydi4yYy43IDIuNiAxLjkgNS44IDMuNSA5LjIuMS4zLjMuNi40IDEgMi4xIDQuNCA0LjcgOS45IDYuNSAxMS45bC4xLjEuMS4xYy44IDEgMS45IDEuNSAzLjIgMS41LjcgMCAxLjMtLjIgMS45LS41bC4xLS4xaC4xczEuMS0uNiAzLjQtNC40YzEuNC0yLjMgMy01LjQgNS05LjYgMi4yLTQuOCAzLjctOSA0LjEtMTEuOC4xLS4zLjEtLjUuMS0uOC40LTMuNy0uOC03LjUtMy4zLTEwLjMtMS44LTIuMy01LjMtNC44LTExLjMtNC44bTAtM2MxMi42IDAgMTguNyA5LjkgMTcuNyAxOC40IDAgLjMtLjEuNi0uMSAxLS41IDMuMy0yLjEgNy44LTQuMyAxMi42LTMuNCA3LjItNy4xIDE0LjItOS45IDE1LjQtMSAuNS0yLjIuOS0zLjQuOS0yLjIgMC00LjItMS01LjUtMi43LTIuMy0yLjUtNS04LjMtNy41LTEzLjYtMS42LTMuNS0yLjktNi45LTMuNy05LjctLjUtMS4yLS44LTIuNS0xLTMuOS0xLTguNSA0LjgtMTguNCAxNy43LTE4LjR6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTMwMi4zNzMgLTcxLjY3NCkiLz48L2c+PC9nPjxnIGlkPSJHcm91cGVfMzUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuNTg2IDcuNjU4KSI+PGcgaWQ9IkVsbGlwc2VfMTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNDcyIDEuMTIzKSI+PGNpcmNsZSBjbGFzcz0ic3QyIiBjeD0iOS4xIiBjeT0iOS4zIiByPSI4LjYiLz48Y2lyY2xlIGN4PSI5LjEiIGN5PSI5LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTkzYiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgcj0iNy44Ii8+PC9nPjxnIGlkPSJFbGxpcHNlXzE1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5LjUyNiA2LjE2MikiPjxjaXJjbGUgY2xhc3M9InN0MyIgY3g9IjQuOCIgY3k9IjUiIHI9IjQuMyIvPjxjaXJjbGUgY3g9IjQuOCIgY3k9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJiMTkzYiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHI9IjIuMyIvPjwvZz48cGF0aCBpZD0iTGlnbmVfNCIgY2xhc3M9InN0NiIgZD0iTTMgNS44TC41IDMuMyIvPjxwYXRoIGlkPSJMaWduZV81IiBjbGFzcz0ic3Q2IiBkPSJNNS44IDMuOUw0LjEuNyIvPjwvZz48L2c+PC9zdmc+");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* gradient step card */
+.list-step li .fig {
+  position: relative;
+  display: flex;
+  min-height: 120px;
+  margin: 0;
+  padding: 20px 0;
   align-items: center;
-  border-radius: 1.5rem;
-  padding: 1.75rem 1.25rem;
+  text-align: left;
+  border-radius: 27px;
   background: linear-gradient(90deg, #fe771a 0%, #f33472 100%);
-  color: #fff;
+  color: var(--color-dark);
+  transition: color 0.2s ease-in-out;
 }
-.list-step .fig img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin-bottom: 1rem;
-  filter: brightness(0) invert(1);
+/* orange curved connector between card and rail */
+.list-step li .fig:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -88px;
+  width: 134px;
+  height: 120px;
+  transform: translateY(-50%);
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='122.537' height='128.976'%3E%3Cpath data-name='Tracé 1334' d='M21.179 85.669h58.234a14.609 14.609 0 0114.609 14.607v.239a28.46 28.46 0 0028.457 28.461c.289-.576-.673-128.507 0-128.976a28.46 28.46 0 00-28.46 28.46v.239A14.609 14.609 0 0179.41 43.308H21.179c-11.7 0-21.181 7.542-21.181 19.24v1.941a21.181 21.181 0 0021.181 21.18z' fill='%23fe771a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0;
+  background-size: auto 100%;
 }
-.list-step .cap {
-  font-size: 1.1rem; /* scaled down from source 1.8rem/2.4rem to fit a 3-col grid instead of the original's vertical timeline */
+/* white curtain hiding card + connector until revealed */
+.list-step li .fig:after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  bottom: -10px;
+  width: calc(100% + 100px);
+  transition: width 0.2s ease-in-out;
+  pointer-events: none;
+  background: #fff;
+}
+.list-step li .cap {
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.4;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding-right: 25px;
+  padding-left: 25px;
+}
+.list-step li .fig figcaption { padding-right: 26%; }
+.list-step li .fig img {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: -24px;
+  width: calc(26% + 15px);
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  transform: translateY(-50%) scale(0.5);
+  opacity: 0;
+}
+/* revealed state (li.in-view via IntersectionObserver) */
+.list-step li.in-view .fig { color: #fff; }
+.list-step li.in-view .fig:after { width: 0; }
+.list-step li.in-view .fig img {
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .list-step { padding-left: 0; }
+  .list-step li { width: 50%; }
+  .list-step li .cap { font-size: 20px; }
+  .list-step li .fig { max-width: 360px; min-height: 130px; }
+
+  /* odd steps: left half, card hugs the center line */
+  .list-step li:nth-of-type(odd) { padding-right: 54px; }
+  .list-step li:nth-of-type(odd) .fig {
+    margin-left: auto;
+    text-align: right;
+    background: linear-gradient(90deg, #f33472 1%, #fe771a 100%);
+  }
+  .list-step li:nth-of-type(odd) .fig figcaption {
+    padding-right: 46px;
+    padding-left: 26%;
+  }
+  .list-step li:nth-of-type(odd) .fig:before {
+    right: -88px;
+    left: auto;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='122.537' height='128.976'%3E%3Cpath data-name='Tracé 1334' d='M101.358 43.307H43.124A14.609 14.609 0 0128.515 28.7v-.239A28.46 28.46 0 00.058 0c-.289.576.673 128.507 0 128.976a28.46 28.46 0 0028.46-28.46v-.239a14.609 14.609 0 0114.609-14.609h58.231c11.7 0 21.181-7.542 21.181-19.24v-1.941a21.181 21.181 0 00-21.181-21.18z' fill='%23fe771a'/%3E%3C/svg%3E");
+    background-position: 100%;
+  }
+  .list-step li:nth-of-type(odd) .fig:after { right: auto; left: -10px; }
+  .list-step li:nth-of-type(odd) .fig img { right: auto; left: -24px; }
+  .list-step li:nth-of-type(odd):after {
+    right: 0;
+    left: auto;
+    transform: translateX(50%);
+  }
+  .list-step li:nth-of-type(odd):before {
+    right: 0;
+    left: auto;
+    transform: translate(32%, -78%) scaleX(-1);
+  }
+
+  /* even steps: right half */
+  .list-step li:nth-of-type(2n) {
+    left: 0;
+    padding-left: 54px;
+    align-self: flex-end;
+  }
+  .list-step li:nth-of-type(2n) .fig figcaption {
+    padding-right: 90px;
+    padding-left: 46px;
+  }
+  .list-step li:nth-of-type(2n):after {
+    left: 0;
+    transform: translateX(-50%);
+  }
+  .list-step li:nth-of-type(2n):before {
+    left: 0;
+    transform: translate(-32%, -78%);
+  }
+}
+
+@media (min-width: 1200px) {
+  .list-step li .cap { font-size: 24px; }
 }
 
 /* ========== FAQ ACCORDION ========== */
