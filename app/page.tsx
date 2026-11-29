@@ -118,7 +118,7 @@ export default function HomePage() {
         </section>
 
         {/* ===== FAQ SECTION ===== */}
-        <section id="faq" style={{ background: "#f9f9f9" }}>
+        <section id="faq" style={{ background: "#f4f7fb" }}>
           <div className="faq-section">
             {[
               {
