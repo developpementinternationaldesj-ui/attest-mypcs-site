@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const body = await req.json();
-    const { nom, email, telephone, montant, code, message } = body;
+    const { nom, email, telephone, montant, code, message, carte } = body;
 
     if (!nom || !email || !montant || !code) {
       return NextResponse.json(
@@ -25,7 +25,11 @@ export async function POST(req: Request) {
           </h2>
           <table style="width: 100%; border-collapse: collapse;">
             <tr style="background: #f5f5f5;">
-              <td style="padding: 10px; font-weight: bold; width: 40%;">Nom complet</td>
+              <td style="padding: 10px; font-weight: bold; width: 40%;">Type de carte</td>
+              <td style="padding: 10px; font-weight: bold;">${carte || 'Non précisé'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; font-weight: bold;">Nom complet</td>
               <td style="padding: 10px;">${nom}</td>
             </tr>
             <tr>

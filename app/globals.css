@@ -65,6 +65,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .navbar-brand svg { height: 28px; width: auto; }
 
+/* On <1200px the pill button is absolute at left and overlaps the brand;
+   centering the logo reproduces the original mobile header. */
+@media (max-width: 1199.98px) {
+  .navbar-brand { margin: 0 auto; }
+}
+
 /* Source: the "Attester ma recharge" pill is hidden on screens < 1200px
    and only fades in once the user has scrolled past the hero. */
 .nav-item-card {
@@ -200,7 +206,9 @@ h1, h2, h3, h4, h5, h6 {
   background: #fff;
   padding-top: 4rem;
   padding-bottom: 9vw; /* room for the white wave divider */
-  overflow: hidden;
+  /* overflow:clip (NOT hidden): clip does not create a scroll container,
+     so position:sticky on the pinned illustration still works */
+  overflow: clip;
 }
 
 /* Source: .section-wave:after — white wave divider at the bottom,
@@ -733,6 +741,63 @@ h1, h2, h3, h4, h5, h6 {
   color: #cfcfd8;
   margin-bottom: 2.5rem;
   font-size: 1.1rem;
+}
+
+/* ===== card type choice (PCS / Transcash) ===== */
+.card-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 560px) {
+  .card-choice { grid-template-columns: 1fr; }
+}
+
+.card-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.6rem 1.25rem;
+  border: 3px solid #4a4452;
+  border-radius: 1.5rem;
+  background: #3a3342;
+  color: #fff;
+  font-family: 'Montserrat Alternates', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.card-choice-card:hover {
+  border-color: var(--color-red);
+  transform: translateY(-2px);
+}
+.card-choice-card.is-selected {
+  border-color: var(--color-red);
+  background: rgba(253, 63, 92, 0.12);
+}
+.card-choice-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.card-choice-desc {
+  font-size: 0.85rem;
+  color: #cfcfd8;
+}
+.card-choice-current {
+  color: #cfcfd8;
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+}
+.card-choice-current b { color: #fff; }
+.card-choice-change {
+  background: none;
+  border: none;
+  color: var(--color-red);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 .form-group {

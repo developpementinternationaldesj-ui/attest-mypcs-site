@@ -120,9 +120,6 @@ export default function HomePage() {
         {/* ===== FAQ SECTION ===== */}
         <section id="faq" style={{ background: "#f9f9f9" }}>
           <div className="faq-section">
-            <h2 className="section-title">Questions fréquentes</h2>
-            <p className="section-subtitle" style={{ marginBottom: "2rem" }}>Tout ce que vous devez savoir sur l&apos;attestation PCS</p>
-
             {[
               {
                 q: "Comment Attester mon coupon PCS ?",
