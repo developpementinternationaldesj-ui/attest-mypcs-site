@@ -163,9 +163,9 @@ h1, h2, h3, h4, h5, h6 {
 .btn-outline {
   display: inline-block;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 18px; /* source: html{font-size:62.5%} means 1rem=10px, so the real .btn is 1.8rem = 18px */
   line-height: 1.5;
-  padding: 0.65rem 1.75rem;
+  padding: 9px 24px; /* source: literal px value, unaffected by the root font-size trick */
   border-radius: 50px;
   border: 3px solid var(--color-red);
   text-decoration: none;
@@ -195,8 +195,15 @@ h1, h2, h3, h4, h5, h6 {
 .section-wave {
   position: relative;
   background: #fff;
-  padding: 4rem 0 6rem;
+  padding: 6rem 0 4rem;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  /* source: .section.rowOne{min-height:100vh} — the hero fills the viewport on desktop */
+  .section-wave { min-height: 100vh; padding: 8rem 0 4rem; }
 }
 
 /*
@@ -225,6 +232,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-container {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
@@ -260,13 +268,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-title .hero-title-main {
   display: block;
-  font-size: 4rem; /* 64px, source: h1 default size inherited by the text node */
+  font-size: 40px; /* source: h1 default = 4rem, and html{font-size:62.5%} means 1rem=10px -> 40px */
   font-weight: 700;
   color: var(--color-red);
 }
 
 .hero-subtitle {
-  font-size: 2.8rem; /* source: .text-price */
+  font-size: 28px; /* source: .text-price = 2.8rem = 28px */
   font-weight: 800;
   line-height: 1;
   color: var(--color-green);
@@ -291,15 +299,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section-title {
-  font-size: 3.6rem; /* source: h2 default */
+  font-size: 36px; /* source: h2 default = 3.6rem = 36px (html{font-size:62.5%}, so 1rem=10px) */
   font-weight: 700;
   color: var(--color-dark);
-  margin-bottom: 0.625rem; /* source: .section-title{margin-bottom:10px} */
+  margin-bottom: 0.625rem; /* source: .section-title{margin-bottom:10px}, literal px */
   text-align: center;
 }
 
 .section-subtitle {
-  font-size: 2rem; /* source: .wp-subtitle */
+  font-size: 20px; /* source: .wp-subtitle = 2rem = 20px */
   letter-spacing: -0.025em;
   color: #666;
   text-align: center;
@@ -308,7 +316,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (min-width: 992px) {
-  .section-subtitle { font-size: 2.2rem; }
+  .section-subtitle { font-size: 22px; } /* source: 2.2rem = 22px */
 }
 
 .section-content {
@@ -629,10 +637,10 @@ footer {
   .hero-container {
     grid-template-columns: 1fr;
   }
-  .hero-title .hero-title-intro { font-size: 1.5rem; }
-  .hero-title .hero-title-main { font-size: 2.5rem; }
-  .hero-subtitle { font-size: 1.8rem; }
-  .section-title { font-size: 2.2rem; }
+  .hero-title .hero-title-intro { font-size: 26px; }
+  .hero-title .hero-title-main { font-size: 32px; }
+  .hero-subtitle { font-size: 22px; }
+  .section-title { font-size: 26px; }
   .list-media { grid-template-columns: repeat(2, 1fr); }
   .list-step li { flex: 0 0 calc(50% - 1rem); }
 }
