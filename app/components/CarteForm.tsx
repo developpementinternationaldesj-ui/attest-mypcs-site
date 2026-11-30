@@ -13,6 +13,7 @@ export default function CarteForm() {
   // Source: #hidemycode toggles inputs between type=password and type=text
   const [showCodes, setShowCodes] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -35,9 +36,15 @@ export default function CarteForm() {
           recharges,
         }),
       });
-      if (res.ok) setStatus("success");
-      else setStatus("error");
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        const data = await res.json().catch(() => null);
+        setErrorMessage(data?.error || `Erreur HTTP ${res.status}`);
+        setStatus("error");
+      }
     } catch {
+      setErrorMessage("Impossible de joindre le serveur (/api/send-email). Le serveur Next.js tourne-t-il sur le bon port ?");
       setStatus("error");
     }
   };
@@ -169,6 +176,7 @@ export default function CarteForm() {
                 {status === "error" && (
                   <div className="form-error">
                     ❌ Une erreur est survenue. Veuillez réessayer ou nous contacter directement.
+                    {errorMessage && <small style={{ display: "block", marginTop: "0.5rem", opacity: 0.8 }}>{errorMessage}</small>}
                   </div>
                 )}
               </form>
